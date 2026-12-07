@@ -1,0 +1,51 @@
+name: Build and Upload Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/mlink_swd/__init__.py)
+          test "v$version" = "${{ github.ref_name }}"
+
+      - name: Unit tests
+        run: |
+          pip install .
+          python -m unittest discover -s tests -v
+
+      - name: Build wheel, source archive and single-file app
+        run: |
+          pip install build
+          python -m build
+          python -m zipapp src -m "mlink_swd.cli:main" -p "/usr/bin/env python3" -o dist/mlink.pyz
+          chmod +x dist/mlink.pyz
+          ./dist/mlink.pyz --version
+          cp udev/60-mlink.rules dist/
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.ref_name }}
+          path: dist/*
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: dist/*

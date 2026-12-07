@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlink-swd"
+dynamic = ["version"]
+description = "Megawin M-Link (USB 0e6a:0325) as an SWD probe on Linux: read, flash and debug the MG32F003"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alpagut Sencer Karaca" }]
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["megawin", "m-link", "mlink", "swd", "mg32f003", "cortex-m0", "flash", "programmer"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Embedded Systems",
+]
+
+[project.urls]
+Homepage = "https://github.com/AlpagutSencer/mlink-linux"
+Issues = "https://github.com/AlpagutSencer/mlink-linux/issues"
+
+[project.scripts]
+mlink = "mlink_swd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "mlink_swd.__version__" }

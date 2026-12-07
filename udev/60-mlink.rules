@@ -1,0 +1,4 @@
+# Megawin M-Link debug probe: let the logged-in user and the plugdev group open it without sudo.
+# Install:  sudo cp 60-mlink.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTR{idVendor}=="0e6a", ATTR{idProduct}=="0325", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0e6a", ATTR{idProduct}=="0331", MODE="0660", GROUP="plugdev", TAG+="uaccess"
