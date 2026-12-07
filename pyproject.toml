@@ -5,13 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mlink-swd"
 dynamic = ["version"]
-description = "Megawin M-Link (USB 0e6a:0325) as an SWD probe on Linux: read, flash and debug the MG32F003"
+description = "Megawin M-Link (USB 0e6a:0325) as an SWD probe on Linux: read, flash and debug the MG32F003, and other Cortex-M parts through CMSIS flash algorithms"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Alpagut Sencer Karaca" }]
 requires-python = ">=3.8"
 dependencies = []
-keywords = ["megawin", "m-link", "mlink", "swd", "mg32f003", "cortex-m0", "flash", "programmer"]
+keywords = ["megawin", "m-link", "mlink", "swd", "mg32f003", "cortex-m0", "cortex-m", "flash", "programmer",
+            "cmsis", "flm", "flash-algorithm"]
 classifiers = [
     "Environment :: Console",
     "License :: OSI Approved :: MIT License",
@@ -19,6 +20,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Embedded Systems",
 ]
+
+[project.optional-dependencies]
+# runs the flash-algorithm tests on a simulated core; not needed to use mlink
+test = ["unicorn>=2.1"]
 
 [project.urls]
 Homepage = "https://github.com/AlpagutSencer/mlink-linux"

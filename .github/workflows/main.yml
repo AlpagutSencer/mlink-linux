@@ -6,8 +6,31 @@ on:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests (no probe needed)
+        run: |
+          pip install ".[test]"
+          # the flash-algorithm tests run target code on a simulated core: they must not be skipped here
+          python -c "import unicorn; print('unicorn', unicorn.__version__)"
+          python -m unittest discover -s tests -v
+
   build-and-upload:
     runs-on: ubuntu-latest
+    needs: test
     permissions:
       contents: write
     steps:
@@ -23,11 +46,6 @@ jobs:
         run: |
           version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/mlink_swd/__init__.py)
           test "v$version" = "${{ github.ref_name }}"
-
-      - name: Unit tests
-        run: |
-          pip install .
-          python -m unittest discover -s tests -v
 
       - name: Build wheel, source archive and single-file app
         run: |

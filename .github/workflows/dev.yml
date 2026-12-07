@@ -24,13 +24,17 @@ jobs:
 
       - name: Unit tests (no probe needed)
         run: |
-          pip install .
+          pip install ".[test]"
+          # the flash-algorithm tests run target code on a simulated core: they must not be skipped here
+          python -c "import unicorn; print('unicorn', unicorn.__version__)"
           python -m unittest discover -s tests -v
 
       - name: Installed command
         run: |
           mlink --version
           mlink udev-rule
+          mlink targets
+          mlink flm-info tests/flm/mlink_test_algo.FLM --target MG32F003F4U7
           # no probe on the runner: the tool must say so and exit with 2, not crash
           set +e
           mlink info
