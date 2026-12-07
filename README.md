@@ -7,7 +7,7 @@ The M-Link is not a CMSIS-DAP probe, so OpenOCD and pyOCD do not talk to it, and
 Windows-only IDE plug-in. This tool speaks the probe's own USB protocol directly.
 
 - One Python package, standard library only. No libusb, no hidapi, no kernel module.
-- Runs on any Linux with Python 3.8 or newer, including a Raspberry Pi.
+- Runs on any Linux with Python 3.8 or newer, including a Raspberry Pi (the automatic tests run on 3.10 and 3.13).
 - Refuses the probe commands that could damage the probe itself (see [Safety](#safety)).
 
 > Not affiliated with or endorsed by Megawin. Names are used only to say what the tool works with.
